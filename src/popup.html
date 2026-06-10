@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image Collector</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>Image Collector</h1>
+          <p id="pageInfo">Current tab</p>
+        </div>
+        <div class="header-actions">
+          <button id="languageBtn">中文</button>
+          <button id="aboutBtn">About</button>
+          <span id="statusBadge" class="badge">Idle</span>
+        </div>
+      </header>
+
+      <section class="controls">
+        <div class="control-group">
+          <button id="scanBtn" class="primary" data-i18n="scanPage">Scan Page</button>
+          <label>
+            <span data-i18n="scanTime">Scan time</span>
+            <select id="scanDuration">
+              <option value="10">10s</option>
+              <option value="20">20s</option>
+              <option value="30">30s</option>
+            </select>
+          </label>
+          <button id="watchBtn" data-i18n="watch">Watch</button>
+          <button id="refreshBtn" data-i18n="refreshCapture">Refresh Capture</button>
+        </div>
+        <div class="control-group">
+          <button id="pauseBtn" data-i18n="pause">Pause</button>
+          <button id="stopBtn" data-i18n="stopKeep">Stop Keep</button>
+          <button id="endBtn" class="danger" data-i18n="endClear">End Clear</button>
+          <button id="stopAllBtn" data-i18n="stopAll">Stop All</button>
+          <button id="endAllBtn" class="danger" data-i18n="endAll">End All</button>
+        </div>
+      </section>
+
+      <section class="filters">
+        <div class="control-group">
+          <label>
+            <span data-i18n="size">Size</span>
+            <select id="sizePreset"></select>
+          </label>
+          <label>
+            <span data-i18n="type">Type</span>
+            <select id="typeFilter">
+              <option value="all">All types</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="sort">Sort</span>
+            <select id="sortMode">
+              <option value="order">Load order</option>
+              <option value="sizeDesc">Large to small</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="minW">Min W</span>
+            <input id="minWidth" type="number" min="0" value="0">
+          </label>
+          <label>
+            <span data-i18n="minH">Min H</span>
+            <input id="minHeight" type="number" min="0" value="0">
+          </label>
+        </div>
+        <div class="control-group">
+          <label class="check">
+            <input id="largestOnly" type="checkbox">
+            <span data-i18n="largestOnly">Largest only</span>
+          </label>
+          <label class="check">
+            <input id="loadPreviews" type="checkbox" checked>
+            <span data-i18n="loadPreviews">Load previews</span>
+          </label>
+          <label class="check">
+            <input id="hideIcons" type="checkbox">
+            <span data-i18n="hideIcons">Hide icons/logos</span>
+          </label>
+          <label class="check">
+            <input id="showNoPreview" type="checkbox">
+            <span data-i18n="showNoPreview">Show no preview</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="naming">
+        <label>
+          <span data-i18n="folder">Folder</span>
+          <input id="downloadRoot" value="ImageCollector" spellcheck="false">
+        </label>
+        <label>
+          <span data-i18n="prefix">Prefix</span>
+          <input id="prefix" placeholder="optional" spellcheck="false">
+        </label>
+        <label>
+          <span data-i18n="baseName">Name</span>
+          <input id="baseName" placeholder="original" spellcheck="false">
+        </label>
+        <label>
+          <span data-i18n="suffix">Suffix</span>
+          <input id="suffix" placeholder="optional" spellcheck="false">
+        </label>
+        <label class="check">
+          <input id="saveManifest" type="checkbox">
+          <span data-i18n="saveManifest">Save manifest</span>
+        </label>
+      </section>
+
+      <section class="bulk">
+        <label class="check select-all">
+          <input id="selectAllPage" type="checkbox">
+          <span data-i18n="selectPage">Select page</span>
+        </label>
+        <button id="selectVisibleBtn" data-i18n="selectFiltered">Select Filtered</button>
+        <button id="clearVisibleBtn" data-i18n="clearFiltered">Clear Filtered</button>
+        <button id="downloadBtn" class="primary" data-i18n="downloadSelected">Download Selected</button>
+        <button id="stopDownloadBtn" class="danger" data-i18n="stopDownload">Stop Download</button>
+      </section>
+
+      <section class="summary">
+        <span id="countText">0 images</span>
+        <span id="selectedText">0 selected</span>
+      </section>
+      <section class="pager">
+        <button id="prevPageBtn" data-i18n="prev">Prev</button>
+        <span id="pageText">Page 1 / 1</span>
+        <button id="nextPageBtn" data-i18n="next">Next</button>
+      </section>
+
+      <section id="message" class="message" hidden></section>
+      <section id="grid" class="grid"></section>
+    </main>
+
+    <div id="aboutModal" class="modal" hidden>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <strong data-i18n="aboutTitle">About</strong>
+          <button id="closeAboutBtn">Close</button>
+        </div>
+        <div id="aboutText" class="about-text"></div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

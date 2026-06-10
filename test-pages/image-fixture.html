@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Image Collector Fixture</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #18212b;
+      }
+
+      header,
+      section {
+        padding: 24px;
+      }
+
+      .hero {
+        min-height: 220px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='500'%3E%3Crect width='1200' height='500' fill='%232266aa'/%3E%3Ctext x='60' y='270' font-size='72' fill='white' font-family='Arial'%3EBackground Image%3C/text%3E%3C/svg%3E");
+        background-size: cover;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      img {
+        width: 100%;
+        border: 1px solid #d7dde4;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Image Collector Fixture</h1>
+    </header>
+
+    <section class="grid">
+      <img alt="small" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%23d6e2ef'/%3E%3Ctext x='16' y='48' font-size='18' font-family='Arial'%3ESmall%3C/text%3E%3C/svg%3E">
+      <img alt="large" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='900'%3E%3Crect width='1400' height='900' fill='%2384b59f'/%3E%3Ctext x='80' y='470' font-size='90' font-family='Arial'%3ELarge%3C/text%3E%3C/svg%3E">
+      <picture>
+        <source srcset="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='1200'%3E%3Crect width='1800' height='1200' fill='%23b488c0'/%3E%3Ctext x='90' y='620' font-size='100' font-family='Arial'%3ESrcset Large%3C/text%3E%3C/svg%3E 2x">
+        <img alt="picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='600' height='400' fill='%23c9a36a'/%3E%3Ctext x='40' y='220' font-size='54' font-family='Arial'%3EPicture%3C/text%3E%3C/svg%3E">
+      </picture>
+    </section>
+
+    <section>
+      <button id="add">Add dynamic image</button>
+      <div id="dynamic" class="grid"></div>
+    </section>
+
+    <script>
+      document.querySelector("#add").addEventListener("click", () => {
+        const img = document.createElement("img");
+        img.alt = "dynamic";
+        img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='700'%3E%3Crect width='1600' height='700' fill='%23e28b62'/%3E%3Ctext x='70' y='380' font-size='96' font-family='Arial'%3EDynamic Image%3C/text%3E%3C/svg%3E";
+        document.querySelector("#dynamic").appendChild(img);
+      });
+    </script>
+  </body>
+</html>
